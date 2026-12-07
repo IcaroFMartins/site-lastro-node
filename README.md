@@ -48,14 +48,24 @@ Site estático. Para publicar no GitHub Pages: em **Settings → Pages**, escolh
 - `firestore.rules` — regras fechadas: só a coleção `orcamentos` é usada pelo
   site; criar é aberto, ler/atualizar/apagar é só para administradores.
 - `logo-lastro-node.svg` — monograma LN em vetor (cabeçalho, medalhão do hero
-  e rodapé).
-- `favicon.svg` — ícone da aba do navegador com o fundo preto da marca.
+  e rodapé). Versão atual (07/12/2026): fita contínua com L e N conectados,
+  vetorizada do arquivo `lastro_node_logo_manual` da pasta
+  `04_Identidade_e_Marca` no Drive.
+- `LastroDisplay-Regular.woff2` — fonte própria Lastro Display (pasta Fonte
+  Lastro Display no Drive). Testada nos títulos em 07/12/2026 e revertida no
+  mesmo dia por decisão do responsável: o resultado visual não agradou. Os
+  títulos voltaram para Space Grotesk. A Lastica do manual só vai para o site
+  com a licença webfont comprada (US$ 27, Creative Market). O arquivo woff2
+  não fica mais nesta pasta.
+- `favicon.svg` — ícone da aba do navegador com o fundo abissal da marca.
 - `favicon.ico` — ícone da aba em formato ICO (16/32/48 px), para navegadores
   que não usam SVG. Arquivo binário: vai para o Firebase Hosting no deploy,
   mas não passa pelo envio ao GitHub (só aceita texto), então não está no
   repositório.
-- `logo-lastro-node.jpg` — logotipo original em JPG; usado só no `og:image` e
-  no `apple-touch-icon`.
+- `logo-lastro-node.jpg` — logotipo em JPG (monograma novo); usado no
+  `og:image`, no `apple-touch-icon` e no schema.org. Arquivo binário: mesma
+  regra do favicon.ico — vai para o Firebase Hosting no deploy, mas não está
+  no repositório.
 
 ## Simplificação (branch `portfolio-sem-portal`)
 
