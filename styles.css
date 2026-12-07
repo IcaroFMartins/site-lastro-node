@@ -418,3 +418,10 @@ section[id] { scroll-margin-top: 28px; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .marquee-faixa { animation: none !important; transform: none !important; }
 }
+
+/* Galeria de referências gráficas (REF 01, 02 e 03 agrupadas) */
+.secao-ref { padding-top: 3rem; }
+.ref-galeria { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-top: 1.8rem; }
+@media (min-width: 768px) { .ref-galeria { grid-template-columns: repeat(3, 1fr); } }
+.ref-galeria .ref-faixa { max-width: none; margin: 0; padding: 0; }
+.ref-galeria .ref-faixa .ref-img { aspect-ratio: 4 / 3; }
