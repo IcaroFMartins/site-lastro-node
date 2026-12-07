@@ -6,8 +6,10 @@ Versão ecobrutalista, igual à versão hospedada do site: fundo cinza-carvão c
 luz suave, formas arredondadas, glassmorphism nos Serviços, no Processo, nas
 Ferramentas e nos painéis de Design e do CTA final, layout simétrico e fluido,
 seções numeradas 01–06 e faixas de referência gráfica REF. 01–03 ao longo da
-página. O logotipo real (monograma LN verde-limão) está embutido no CSS como
-base64; o arquivo original também está na pasta: `logo-lastro-node.jpg`.
+página. O logotipo é o monograma LN verde-limão em SVG
+(`logo-lastro-node.svg`), traçado a partir do arquivo
+`logo_referencia_cores.svg` da pasta `04_Identidade_e_Marca` no Drive; o
+arquivo original também está na pasta: `logo-lastro-node.jpg`.
 
 ## Melhorias desta revisão
 
@@ -42,9 +44,15 @@ Site estático. Para publicar no GitHub Pages: em **Settings → Pages**, escolh
   cliente; a segurança vem das regras do Firestore).
 - `firestore.rules` — regras fechadas: só a coleção `orcamentos` é usada pelo
   site; criar é aberto, ler/atualizar/apagar é só para administradores.
-- `logo-lastro-node.jpg` — logotipo original (o site usa a cópia embutida no CSS).
-  O logotipo continua embutido em base64 no CSS de propósito: o envio ao GitHub
-  por aqui só aceita arquivos de texto, então o arquivo binário não passaria.
+- `logo-lastro-node.svg` — monograma LN em vetor (cabeçalho, medalhão do hero
+  e rodapé).
+- `favicon.svg` — ícone da aba do navegador com o fundo preto da marca.
+- `favicon.ico` — ícone da aba em formato ICO (16/32/48 px), para navegadores
+  que não usam SVG. Arquivo binário: vai para o Firebase Hosting no deploy,
+  mas não passa pelo envio ao GitHub (só aceita texto), então não está no
+  repositório.
+- `logo-lastro-node.jpg` — logotipo original em JPG; usado só no `og:image` e
+  no `apple-touch-icon`.
 
 ## Simplificação (branch `portfolio-sem-portal`)
 
