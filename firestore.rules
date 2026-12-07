@@ -14,9 +14,12 @@ service cloud.firestore {
       return request.auth.token.email;
     }
 
-    // Verdadeiro quando quem está logado é um administrador da Lastro Node.
+    // Verdadeiro quando quem está logado é um administrador da Lastro Node
+    // com e-mail verificado. A verificação impede que alguém crie uma conta
+    // com o e-mail de um admin por e-mail/senha sem provar que o e-mail é dele.
     function isAdmin() {
       return request.auth != null
+        && request.auth.token.email_verified == true
         && (email() == "lastronode@gmail.com" || email() == "martins.icarof@gmail.com");
     }
 
