@@ -266,7 +266,7 @@ function renderProjetos(docs) {
     li.appendChild(tag);
 
     const titulo = document.createElement("h3");
-    titulo.textContent = d.titulo || "(sem título)";
+    titulo.textContent = d.titulo || d.nome || "(sem título)";
     li.appendChild(titulo);
 
     const barra = document.createElement("div");
@@ -358,7 +358,7 @@ function renderRelatorios(docs) {
     const d = doc.data();
     const li = document.createElement("li");
     const titulo = document.createElement("h3");
-    titulo.textContent = d.titulo || "(sem título)";
+    titulo.textContent = d.titulo || d.nome || "(sem título)";
     li.appendChild(titulo);
     const projeto = document.createElement("small");
     projeto.textContent = "Projeto: " + (titulosProjetos[d.projetoId] || d.projetoId || "(sem projeto)");
@@ -389,7 +389,7 @@ function iniciarAssinaturas(user) {
   pararProjetos = onSnapshot(qProjetos, (snap) => {
     meusProjetoIds = new Set(snap.docs.map((doc) => doc.id));
     titulosProjetos = {};
-    snap.docs.forEach((doc) => { titulosProjetos[doc.id] = doc.data().titulo || doc.id; });
+    snap.docs.forEach((doc) => { titulosProjetos[doc.id] = doc.data().titulo || doc.data().nome || doc.id; });
     sincronizarItens(snap.docs);
     sincronizarEntregasRelatorios(meusProjetoIds);
     renderProjetos(snap.docs);

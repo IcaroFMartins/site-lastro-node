@@ -137,7 +137,7 @@ function carregarPainel() {
       const p = d.data();
       const li = document.createElement("li");
       const titulo = document.createElement("b");
-      titulo.textContent = `${p.nome || "(sem nome)"} — ${p.status || "—"} · ${p.progresso ?? 0}%`;
+      titulo.textContent = `${p.titulo || p.nome || "(sem nome)"} — ${p.status || "—"} · ${p.progresso ?? 0}%`;
       li.appendChild(titulo);
       const small = document.createElement("small");
       small.textContent = `Cliente: ${p.clienteEmail || "—"} · ${p.descricao || ""}`;
