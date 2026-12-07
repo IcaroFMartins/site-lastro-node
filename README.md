@@ -33,9 +33,35 @@ Site estático. Para publicar no GitHub Pages: em **Settings → Pages**, escolh
   e passeia livremente pelas margens do site quando o mouse sai da janela. Só em
   dispositivo com mouse e sem redução de movimento. O cursor de verdade é o
   triângulo verde-limão definido no CSS.
+- `orcamento.html` / `orcamento.js` — formulário de pedido de orçamento; salva em
+  Firestore (`orcamentos`) e dispara o evento Lead do Pixel.
+- `pixel.js` — Meta Pixel (ID 1458404479739342): PageView em todas as páginas,
+  Contact nos cliques de WhatsApp, InstagramClick nos cliques do Instagram e
+  Lead no envio do orçamento. Não há CAPI nesta versão.
+- `firebase-config.js` — configuração do app web Firebase (chave pública de
+  cliente; a segurança vem das regras do Firestore).
+- `firestore.rules` — regras fechadas: só a coleção `orcamentos` é usada pelo
+  site; criar é aberto, ler/atualizar/apagar é só para administradores.
 - `logo-lastro-node.jpg` — logotipo original (o site usa a cópia embutida no CSS).
   O logotipo continua embutido em base64 no CSS de propósito: o envio ao GitHub
   por aqui só aceita arquivos de texto, então o arquivo binário não passaria.
+
+## Simplificação (branch `portfolio-sem-portal`)
+
+Esta branch simplifica o site para portfólio institucional, sem portal:
+
+- Sem botão Entrar, sem painel de login e sem login automático.
+- Sem área do cliente, sem painel de administração e sem páginas de estudo
+  (`area-cliente`, `admin`, `estudo` e `yalu` foram removidas, junto com o
+  `login.js` e as regras do Firestore das coleções que elas usavam, incluindo
+  `yalu-clientes` e `yalu-agendamentos`).
+- As coleções `yalu-clientes` e `yalu-agendamentos` não tinham nenhum documento
+  no Firestore (o módulo Yalu era só estudo), então não havia dados a arquivar.
+- Mantidos: preços (Pacote Completo R$ 1.640, Gestão Social R$ 950, Gestão de
+  Tráfego R$ 850), Pixel do Meta, formulário de orçamento e hospedagem no
+  Firebase Hosting.
+- A branch `main` mantém a versão com o portal. Nada foi publicado no Firebase
+  a partir desta branch até a aprovação do responsável.
 
 ## Conteúdo
 
