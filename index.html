@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lastro Node — Estúdio digital com engenharia criativa</title>
+<meta name="description" content="A Lastro Node é um estúdio digital com engenharia criativa. A gente projeta, constrói e faz crescer a presença digital da sua empresa — site, marca e conteúdo trabalhando juntos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="criatura" aria-hidden="true"></canvas>
+
+<!-- NOTA: o rastreador invisível de visitas/cliques e o log diário por e-mail
+     dependem de um servidor e NÃO fazem parte desta versão do GitHub.
+     Eles só existem na versão hospedada do site. -->
+
+<header class="topo">
+  <a class="logo-marca" href="#topo" aria-label="Lastro Node — início">
+    <span class="logo-redondo" role="img" aria-label="Logotipo Lastro Node"></span>
+    <span class="logo-texto">LASTRO<span>NODE</span></span>
+  </a>
+  <span class="selo"><span class="ponto"></span>projetos sob medida · atendimento online</span>
+</header>
+
+<main id="topo">
+  <!-- HERO -->
+  <section class="hero">
+    <span class="logo-medalhao" role="img" aria-label="Logotipo Lastro Node"></span>
+    <div class="blinkies">
+      <span class="blinkie"><span class="ponto"></span>estúdio digital</span>
+      <span class="blinkie"><span class="ponto"></span>atendimento online</span>
+      <span class="blinkie"><span class="ponto"></span>primeira conversa sem compromisso</span>
+    </div>
+    <h1>Tecnologia que dá<br><em>estrutura</em> às ideias</h1>
+    <p class="hero-texto">A Lastro Node é um <strong>estúdio digital com engenharia criativa</strong>. A gente projeta, constrói e faz crescer a presença digital da sua empresa — site, marca e conteúdo trabalhando juntos.</p>
+    <div class="cta-linha">
+      <a class="btn btn-lima btn-grande" href="https://wa.me/5551981009809" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        WhatsApp — (51) 98100-9809</a>
+      <a class="btn btn-vidro btn-grande" href="https://www.instagram.com/lastronode/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        DM no Instagram</a>
+    </div>
+    <p class="hero-conversa">Chama quando quiser, sem compromisso: você conta o que precisa e a gente volta com uma proposta.</p>
+    <p class="status-linha">status: <b>agendas abertas</b> · Ícaro (desenvolvimento) + Andrews (criação e gestão) · você fala direto com quem faz</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-faixa">
+        <span>desenvolvimento web <b>✦</b> marca &amp; design <b>✦</b> soluções digitais <b>✦</b> tráfego pago · Meta Ads + Google Ads <b>✦</b> campanhas locais <b>✦</b> conteúdo &amp; social <b>✦</b> atendimento online <b>✦</b>&nbsp;</span>
+        <span>desenvolvimento web <b>✦</b> marca &amp; design <b>✦</b> soluções digitais <b>✦</b> tráfego pago · Meta Ads + Google Ads <b>✦</b> campanhas locais <b>✦</b> conteúdo &amp; social <b>✦</b> atendimento online <b>✦</b>&nbsp;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- REF. 01 (dentro do hero) -->
+  <div class="ref-faixa">
+    <div class="ref-img" role="img" aria-label="Estrutura de concreto com paredes curvas e abertura circular, hera e feixe de luz do sol">
+      <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="conc1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6f6f68"/><stop offset="0.5" stop-color="#555652"/><stop offset="1" stop-color="#3a3b38"/>
+          </linearGradient>
+          <radialGradient id="sol1" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#f2f3ef" stop-opacity="0.95"/><stop offset="1" stop-color="#f2f3ef" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="feixe1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2f3ef" stop-opacity="0.35"/><stop offset="1" stop-color="#f2f3ef" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#conc1)"/>
+        <ellipse cx="560" cy="110" rx="180" ry="90" fill="url(#sol1)"/>
+        <circle cx="560" cy="90" r="70" fill="#e8e9e2" opacity="0.9"/>
+        <circle cx="560" cy="90" r="70" fill="none" stroke="#2e3230" stroke-width="26"/>
+        <polygon points="500,150 620,150 720,500 380,500" fill="url(#feixe1)"/>
+        <path d="M0,0 H800 V500 H0 Z" fill="none"/>
+        <g fill="#3f7a3a" opacity="0.9">
+          <ellipse cx="60" cy="40" rx="26" ry="12" transform="rotate(-30 60 40)"/>
+          <ellipse cx="110" cy="70" rx="26" ry="12" transform="rotate(-15 110 70)"/>
+          <ellipse cx="40" cy="110" rx="26" ry="12" transform="rotate(-45 40 110)"/>
+          <ellipse cx="150" cy="30" rx="24" ry="11" transform="rotate(-20 150 30)"/>
+          <ellipse cx="90" cy="150" rx="24" ry="11" transform="rotate(-35 90 150)"/>
+        </g>
+        <g fill="#2e3230" opacity="0.28">
+          <ellipse cx="300" cy="330" rx="60" ry="18" transform="rotate(-25 300 330)"/>
+          <ellipse cx="380" cy="380" rx="55" ry="16" transform="rotate(-25 380 380)"/>
+          <ellipse cx="210" cy="420" rx="50" ry="15" transform="rotate(-25 210 420)"/>
+        </g>
+        <path d="M0,470 Q400,430 800,470 L800,500 L0,500 Z" fill="#4a4b47" opacity="0.7"/>
+      </svg>
+    </div>
+    <p class="ref-legenda"><b>REF. 01</b> — concreto · luz do sol · verde — ref. gráfica</p>
+  </div>
+
+  <!-- 01 SERVIÇOS -->
+  <section id="servicos" class="secao">
+    <p class="rotulo-secao">01 · o que a gente faz</p>
+    <h2>Serviços</h2>
+    <div class="grade-2">
+      <article class="glass-card">
+        <h3>Desenvolvimento web</h3>
+        <p>Sites e landing pages rápidos, feitos para carregar bem no celular e transformar visita em conversa no WhatsApp.</p>
+      </article>
+      <article class="glass-card">
+        <h3>Marca &amp; design</h3>
+        <p>Identidade visual e peças que deixam sua empresa reconhecível em qualquer tela — do perfil no Instagram ao site.</p>
+      </article>
+      <article class="glass-card">
+        <h3>Soluções digitais</h3>
+        <p>Automações, integrações e ferramentas sob medida para tirar trabalho repetitivo da sua rotina.</p>
+      </article>
+      <article class="glass-card">
+        <h3>Marketing digital</h3>
+        <p>Conteúdo, calendário e campanhas — incluindo a gestão de tráfego pago no Meta Ads e no Google Ads — para a sua marca aparecer com constância, direção e uma cara só.</p>
+      </article>
+    </div>
+    <p class="nota-midia-pequena">* a verba de mídia (o valor investido nos anúncios) é separada dos valores dos serviços e não está incluída nos formatos: o mínimo recomendado é de <strong>R$ 1.000 a R$ 1.500/mês</strong>, dimensionado com você antes da campanha rodar.</p>
+  </section>
+
+  <!-- 02 DESIGN COM FUNÇÃO -->
+  <section class="secao">
+    <div class="glass-panel">
+      <p class="rotulo-secao">02 · design com função</p>
+      <h2>Sob medida para o seu negócio,<br>não para a nossa vitrine</h2>
+      <p class="texto-grande">Cada projeto é desenhado sob medida para o cliente — nada de modelo pronto trocando só a cor. O visual existe para servir a três coisas: <strong>leitura fácil</strong>, <strong>conversão</strong> (a visita virar conversa) e <strong>uso real pelas pessoas</strong> — no celular, com pressa, no meio da rua. Se um elemento não ajuda em nenhuma das três, ele sai.</p>
+    </div>
+  </section>
+
+  <!-- 03 PROCESSO -->
+  <section id="processo" class="secao">
+    <p class="rotulo-secao">03 · como funciona</p>
+    <h2>Processo em quatro fases</h2>
+    <div class="grade-4">
+      <article class="glass-card">
+        <p class="cartao-num">01</p>
+        <h3>Discovery</h3>
+        <p>A gente entende seu negócio, seu público e o que o projeto precisa resolver antes de desenhar qualquer tela.</p>
+      </article>
+      <article class="glass-card">
+        <p class="cartao-num">02</p>
+        <h3>Strategy</h3>
+        <p>Com o diagnóstico na mão, definimos caminho, prioridades e entregáveis — você aprova tudo antes da produção começar.</p>
+      </article>
+      <article class="glass-card">
+        <p class="cartao-num">03</p>
+        <h3>Creation</h3>
+        <p>É a fase de construir: design, desenvolvimento e conteúdo andando juntos, com revisões com você pelo caminho.</p>
+      </article>
+      <article class="glass-card">
+        <p class="cartao-num">04</p>
+        <h3>Evolution</h3>
+        <p>Depois de no ar, acompanhamos os resultados e ajustamos o que for preciso para o projeto continuar crescendo.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- REFERÊNCIAS DE TRABALHO (VAZIA) -->
+  <section class="secao">
+    <p class="rotulo-secao">REF · referências</p>
+    <h2>Referências de trabalho</h2>
+    <div class="quadro-reservado">espaço reservado · referências futuras</div>
+  </section>
+
+  <!-- 04 FORMATOS -->
+  <section id="formatos" class="secao">
+    <p class="rotulo-secao">04 · formatos e preços</p>
+    <h2>Formatos</h2>
+    <p class="instrucao">Toque nas setinhas de cada item para ver, em uma frase, o que acontece na prática.</p>
+    <div class="conta-pacote">A conta do pacote: Gestão Social (<strong>R$ 950/mês</strong>) + Gestão de Tráfego (<strong>R$ 850/mês</strong>) = <strong>R$ 1.800/mês</strong> nos avulsos. No Pacote Completo, os dois juntos saem por <strong>R$ 1.640/mês</strong> — você economiza <strong>R$ 160/mês</strong>.</div>
+
+    <div class="grade-3">
+      <!-- PACOTE COMPLETO -->
+      <article class="eco-card plano-destaque">
+        <p class="cartao-num">★ Pacote Completo</p>
+        <p class="preco">R$ 1.640<span>/mês</span></p>
+        <p class="preco-nota">avulsos somam R$ 1.800/mês — você economiza R$ 160/mês</p>
+        <p class="tagline-plano">O estúdio inteiro trabalhando pela sua marca: estratégia, página, conteúdo e campanha num pacote só.</p>
+        <div class="itens">
+          <details>
+            <summary><span class="seta">▸</span> Diagnóstico e planejamento</summary>
+            <p>Levantamento da presença digital atual da empresa para definir por onde começar e o que priorizar.</p>
+          </details>
+          <details>
+            <summary><span class="seta">▸</span> Landing page</summary>
+            <p>Uma página com um objetivo só — receber a campanha e transformar visita em conversa no WhatsApp, com botão de contato e formulário.</p>
+          </details>
+          <details>
+            <summary><span class="seta">▸</span> Conteúdo para o feed</summary>
+            <p>Posts planejados e publicados com a cara da marca, no ritmo combinado para o mês.</p>
+          </details>
+          <details>
+            <summary><span class="seta">▸</span> Sequências de stories</summary>
+            <p>Stories em sequência para manter o perfil ativo e conversando com quem acompanha.</p>
+          </details>
+          <details>
+            <summary><span class="seta">▸</span> Criativos de anúncio</summary>
+            <p>Anúncios em imagem e vídeo curto, testados em mais de uma versão para ver o que responde melhor.</p>
+          </details>
+          <details>
+            <summary><span class="seta">▸</span> Gestão da campanha local</summary>
+            <p>Campanhas pagas no Meta Ads e no Google Ads, acompanhadas de perto ao longo do mês.</p>
+          </details>
+        </div>
+      </article>
+
+      <!-- GESTÃO SOCIAL -->
+      <article class="eco-card">
+        <p class="cartao-num">Gestão Social</p>
+        <p class="preco">R$ 950<span>/mês</span></p>
+        <p class="preco-nota">gestão de redes sociais para a sua empresa</p>
+        <p class="tagline-plano">Seu perfil ativo, bonito e com direção — sem você precisar pensar em post.</p>
+        <div class="itens">
+          <details>
+            <summary><span class="seta">▸</span> Calendário editorial</summary>
+            <p>Planejamento mensal dos temas e das datas, aprovado por você antes de qualquer post ir ao ar.</p>
+          </details>
+          <details>
+            <summary><span class="seta">▸</span> Peças para o feed</summary>
+            <p>Artes e textos prontos para o feed, com a identidade da marca em cada peça.</p>
+          </details>
+          <details>
+            <summary><span class="seta">▸</span> Stories</summary>
+            <p>Stories no ritmo combinado para manter o perfil presente no dia a dia de quem segue.</p>
+          </details>
+          <details>
+            <summary><span class="seta">▸</span> Leitura de resultados</summary>
+            <p>Você recebe o resumo do que foi investido e do que voltou em conversas, pedidos e clientes.</p>
+          </details>
+        </div>
+      </article>
+
+      <!-- GESTÃO DE TRÁFEGO -->
+      <article class="eco-card">
+        <p class="cartao-num">Gestão de Tráfego</p>
+        <p class="preco">R$ 850<span>/mês</span></p>
+        <p class="preco-nota">gestão de tráfego pago no Meta Ads e no Google Ads</p>
+        <p class="tagline-plano">Gestão de tráfego pago no Meta Ads e no Google Ads.</p>
+        <div class="itens">
+          <details>
+            <summary><span class="seta">▸</span> Estrutura da campanha</summary>
+            <p>Campanhas organizadas por objetivo e por público, no Meta Ads e no Google Ads.</p>
+          </details>
+          <details>
+            <summary><span class="seta">▸</span> Criativos e textos de anúncio</summary>
+            <p>Anúncios em imagem e vídeo curto, com textos escritos para o seu público.</p>
+          </details>
+          <details>
+            <summary><span class="seta">▸</span> Acompanhamento e ajustes</summary>
+            <p>Acompanhamento dos números e ajuste das campanhas ao longo do mês.</p>
+          </details>
+          <details>
+            <summary><span class="seta">▸</span> Relatório direto</summary>
+            <p>Você recebe um resumo simples do que a campanha fez: quanto foi investido e o que voltou em conversas, pedidos e clientes. Sem relatório enfeitado nem termo técnico pra impressionar — só o que entrou e o que voltou.</p>
+          </details>
+        </div>
+      </article>
+    </div>
+
+    <!-- SETUP DO MÊS 1 -->
+    <div class="painel-setup eco-panel">
+      <h3>Setup do mês 1</h3>
+      <p class="setup-intro">No primeiro mês, antes da campanha rodar, a gente deixa a base pronta — o setup está incluído no Pacote Completo, sem taxa extra:</p>
+      <ul>
+        <li><strong>Contas e acessos</strong><span>Contas de anúncio e acessos organizados para o trabalho começar.</span></li>
+        <li><strong>Pixel e CAPI</strong><span>Pixel do Meta + Conversions API configurada.</span></li>
+        <li><strong>Tagueamento</strong><span>Cliques no WhatsApp, envios de formulário e demais conversões.</span></li>
+        <li><strong>Estrutura de campanhas</strong><span>Meta Ads e Google Ads.</span></li>
+        <li><strong>Calendário inicial</strong><span>Os primeiros temas e datas já planejados.</span></li>
+        <li class="base-pronta">base pronta antes da campanha rodar</li>
+      </ul>
+      <p class="setup-nota">O setup já está incluso no valor do Pacote Completo, sem taxa extra.</p>
+    </div>
+
+    <div class="caixa-midia">
+      <p><strong>Verba de mídia é separada:</strong> os valores acima são só dos serviços do estúdio. O valor investido nos anúncios do Meta Ads e do Google Ads não está incluído — o mínimo recomendado é de <strong>R$ 1.000 a R$ 1.500/mês</strong>, definido com você antes da campanha começar.</p>
+    </div>
+    <p class="linha-final">precisa de algo fora desses formatos? chama no WhatsApp que a gente monta uma proposta sob medida.</p>
+  </section>
+
+  <!-- REF. 02 (após Formatos) -->
+  <div class="ref-faixa">
+    <div class="ref-img" role="img" aria-label="Superfície de concreto claro coberta pelas sombras de folhas grandes projetadas pelo sol">
+      <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="conc2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#dcdcd4"/><stop offset="0.5" stop-color="#cfcfc6"/><stop offset="1" stop-color="#c2c2b9"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#conc2)"/>
+        <g fill="#2e3230" opacity="0.30">
+          <ellipse cx="180" cy="180" rx="90" ry="30" transform="rotate(-30 180 180)"/>
+          <ellipse cx="260" cy="260" rx="80" ry="26" transform="rotate(-30 260 260)"/>
+          <ellipse cx="560" cy="150" rx="95" ry="30" transform="rotate(-30 560 150)"/>
+          <ellipse cx="640" cy="300" rx="85" ry="26" transform="rotate(-30 640 300)"/>
+          <ellipse cx="400" cy="400" rx="90" ry="26" transform="rotate(-30 400 400)"/>
+          <ellipse cx="120" cy="380" rx="70" ry="22" transform="rotate(-30 120 380)"/>
+        </g>
+        <g stroke="#2e3230" stroke-width="5" opacity="0.30">
+          <line x1="120" y1="120" x2="330" y2="230"/><line x1="500" y1="90" x2="700" y2="200"/>
+          <line x1="330" y1="330" x2="520" y2="430"/><line x1="60" y1="300" x2="240" y2="420"/>
+        </g>
+        <g fill="#4a7a3f" opacity="0.95">
+          <ellipse cx="700" cy="30" rx="30" ry="12" transform="rotate(-20 700 30)"/>
+          <ellipse cx="750" cy="60" rx="28" ry="12" transform="rotate(-35 750 60)"/>
+          <ellipse cx="640" cy="55" rx="26" ry="11" transform="rotate(-10 640 55)"/>
+        </g>
+      </svg>
+    </div>
+    <p class="ref-legenda"><b>REF. 02</b> — jogo de luz · sombra de plantas — ref. gráfica</p>
+  </div>
+
+  <!-- 05 FERRAMENTAS -->
+  <section id="ferramentas" class="secao">
+    <p class="rotulo-secao">05 · na nossa bancada</p>
+    <h2>Ferramentas que a gente usa</h2>
+    <div class="grade-4">
+      <article class="glass-card">
+        <h3>GitHub</h3>
+        <p>Onde mora o histórico de tudo que a gente constrói: versão por versão, sem arquivo perdido.</p>
+      </article>
+      <article class="glass-card">
+        <h3>Firebase</h3>
+        <p>Banco de dados, login e hospedagem rápida para os projetos que precisam responder em tempo real.</p>
+      </article>
+      <article class="glass-card">
+        <h3>Cloudflare</h3>
+        <p>Domínio, proteção e velocidade: o escudo e o turbo dos sites que a gente publica.</p>
+      </article>
+      <article class="glass-card">
+        <h3>Google Workspace</h3>
+        <p>E-mail, documentos e arquivos do estúdio organizados num lugar só.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 06 FAQ -->
+  <section id="faq" class="secao">
+    <p class="rotulo-secao">06 · perguntas frequentes</p>
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details open>
+        <summary><span class="seta">▸</span> Por onde a gente começa?</summary>
+        <p>Pelo WhatsApp ou pela DM no Instagram: você conta o que precisa, a gente entra na fase de Discovery com as perguntas certas e volta com um caminho e uma proposta. Sem compromisso e sem reunião de vendas infinita.</p>
+      </details>
+      <details>
+        <summary><span class="seta">▸</span> Vocês atendem à distância?</summary>
+        <p>Atendemos, sim. O trabalho é digital: conversa por vídeo e entrega online para qualquer lugar.</p>
+      </details>
+      <details>
+        <summary><span class="seta">▸</span> Preciso contratar tudo de uma vez?</summary>
+        <p>Não. Dá para começar por um formato só — gestão social, gestão de tráfego ou o pacote completo — e crescer conforme o resultado aparece.</p>
+      </details>
+      <details>
+        <summary><span class="seta">▸</span> Vocês fazem tráfego pago?</summary>
+        <p>Sim. A gestão de tráfego pago é no Meta Ads e no Google Ads. A verba de mídia é separada do valor da gestão — o mínimo recomendado é de R$ 1.000 a R$ 1.500/mês. O que a gente não promete é resultado garantido — nenhum anúncio garante venda; o que a gente entrega é gestão de perto e um relatório direto do que a sua verba fez.</p>
+      </details>
+      <details>
+        <summary><span class="seta">▸</span> Quem vai cuidar do meu projeto?</summary>
+        <p>Ícaro, no desenvolvimento, e Andrews, na criação e na gestão. Você fala direto com quem faz — sem atravessador e sem gerente de conta repassando recado.</p>
+      </details>
+      <details>
+        <summary><span class="seta">▸</span> E se eu já tiver site ou perfil?</summary>
+        <p>Melhor ainda: a gente parte do que já existe, ajusta o que está travando e constrói o resto em cima, em vez de jogar tudo fora.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- REF. 03 (entre FAQ e CTA final) -->
+  <div class="ref-faixa">
+    <div class="ref-img" role="img" aria-label="Parede de concreto claro ao sol, com hera verde subindo por um dos lados e sombras de folhas">
+      <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="conc3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d5d5cc"/><stop offset="1" stop-color="#bdbdb2"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#conc3)"/>
+        <g fill="#2e3230" opacity="0.22">
+          <ellipse cx="220" cy="160" rx="80" ry="24" transform="rotate(-28 220 160)"/>
+          <ellipse cx="320" cy="260" rx="75" ry="22" transform="rotate(-28 320 260)"/>
+          <ellipse cx="180" cy="360" rx="70" ry="20" transform="rotate(-28 180 360)"/>
+          <ellipse cx="420" cy="120" rx="65" ry="20" transform="rotate(-28 420 120)"/>
+        </g>
+        <path d="M660,500 C640,380 700,300 660,200 C630,130 690,70 670,0" fill="none" stroke="#4a6b35" stroke-width="5"/>
+        <g fill="#4a7a3f" opacity="0.95">
+          <ellipse cx="655" cy="430" rx="30" ry="13" transform="rotate(-25 655 430)"/>
+          <ellipse cx="690" cy="360" rx="30" ry="13" transform="rotate(-40 690 360)"/>
+          <ellipse cx="650" cy="290" rx="28" ry="12" transform="rotate(-20 650 290)"/>
+          <ellipse cx="685" cy="210" rx="28" ry="12" transform="rotate(-35 685 210)"/>
+          <ellipse cx="655" cy="140" rx="26" ry="11" transform="rotate(-15 655 140)"/>
+          <ellipse cx="690" cy="70" rx="26" ry="11" transform="rotate(-30 690 70)"/>
+          <ellipse cx="730" cy="180" rx="26" ry="11" transform="rotate(-45 730 180)"/>
+          <ellipse cx="720" cy="330" rx="26" ry="11" transform="rotate(-25 720 330)"/>
+          <ellipse cx="740" cy="450" rx="26" ry="11" transform="rotate(-40 740 450)"/>
+        </g>
+        <g fill="#3f7a3a" opacity="0.9">
+          <ellipse cx="60" cy="60" rx="26" ry="12" transform="rotate(-30 60 60)"/>
+          <ellipse cx="110" cy="30" rx="24" ry="11" transform="rotate(-15 110 30)"/>
+        </g>
+      </svg>
+    </div>
+    <p class="ref-legenda"><b>REF. 03</b> — hera no concreto · sombra de folhas — ref. gráfica</p>
+  </div>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <div class="glass-panel">
+      <h2>Bora tirar a ideia<br>do papel?</h2>
+      <p>Conta pra gente o que você quer construir.</p>
+      <div class="cta-linha">
+        <a class="btn btn-lima btn-grande" href="https://wa.me/5551981009809" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          WhatsApp — (51) 98100-9809</a>
+        <a class="btn btn-vidro btn-grande" href="https://www.instagram.com/lastronode/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          DM no Instagram</a>
+      </div>
+      <p class="cta-final-handle">@lastronode</p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p class="rodape-marca"><span class="logo-redondo" role="img" aria-label="Logotipo Lastro Node"></span>LASTRO<span>NODE</span></p>
+  <p>LASTRO NODE — estúdio digital com engenharia criativa · © 2026</p>
+  <div class="blinkies">
+    <span class="blinkie"><span class="ponto"></span>desde 2026</span>
+    <span class="blinkie"><span class="ponto"></span>atendimento online</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+/* Nos cards de formatos, só um item expansível aberto por card. */
+document.querySelectorAll('.itens').forEach(function (grupo) {
+  grupo.querySelectorAll('details').forEach(function (item) {
+    item.addEventListener('toggle', function () {
+      if (!item.open) return;
+      grupo.querySelectorAll('details').forEach(function (outro) {
+        if (outro !== item) outro.open = false;
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>

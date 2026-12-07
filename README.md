@@ -1,0 +1,49 @@
+# Site Lastro Node
+
+Site institucional da Lastro Node — estúdio digital com engenharia criativa.
+
+Versão ecobrutalista, igual à versão hospedada do site: fundo cinza-carvão com
+luz suave, formas arredondadas, glassmorphism nos Serviços, no Processo, nas
+Ferramentas e nos painéis de Design e do CTA final, layout simétrico e fluido,
+seções numeradas 01–06 e faixas de referência gráfica REF. 01–03 ao longo da
+página. O logotipo real (monograma LN verde-limão) está embutido no CSS como
+base64; o arquivo original também está na pasta: `logo-lastro-node.jpg`.
+
+## Publicação
+
+Site estático. Para publicar no GitHub Pages: em **Settings → Pages**, escolha a branch `main` e a pasta `/ (root)`.
+
+## Arquivos
+
+- `index.html` — conteúdo do site (português).
+- `styles.css` — visual ecobrutalista: cinzas, verde-limão saturado e o resto
+  dessaturado, vidro translúcido com blur, cantos 28px/36px, títulos em caixa
+  alta, faixa marquee, blinkies, nas cores da Lastro Node.
+- `script.js` — a criatura do cursor (escorpião/aranha de linhas em verde-limão):
+  caminha ao lado do ponteiro, com retorno lento quando o mouse volta à janela,
+  e passeia livremente pelas margens do site quando o mouse sai da janela. Só em
+  dispositivo com mouse e sem redução de movimento. O cursor de verdade é o
+  triângulo verde-limão definido no CSS.
+- `logo-lastro-node.jpg` — logotipo original (o site usa a cópia embutida no CSS).
+
+## Conteúdo
+
+- Hero: "Tecnologia que dá estrutura às ideias" — "estúdio digital com
+  engenharia criativa", com a faixa gráfica REF. 01 no mesmo bloco.
+- Serviços, processo em 4 fases (Discovery, Strategy, Creation, Evolution),
+  design sob medida para o cliente.
+- Referências de trabalho: espaço reservado, vazio, sem projetos ou clientes.
+- Formatos: Pacote Completo R$ 1.640/mês (mês 1 e recorrente, setup incluso, sem
+  taxa extra), Gestão Social R$ 950/mês, Gestão de Tráfego R$ 850/mês. Conta
+  visível: avulsos R$ 1.800, pacote R$ 1.640, economia de R$ 160/mês. As três
+  tabelas ficam lado a lado na mesma tela.
+- Setup do mês 1 incluso no Pacote Completo.
+- Verba de mídia separada, mínimo recomendado de R$ 1.000 a R$ 1.500/mês.
+- Tráfego pago no Meta Ads e no Google Ads.
+- CTAs: WhatsApp Business e DM no Instagram (@lastronode).
+
+## Nota
+
+O rastreador invisível de visitas/cliques e o log diário por e-mail dependem de
+um servidor e **não** fazem parte desta versão do GitHub. Eles só existem na
+versão hospedada do site.

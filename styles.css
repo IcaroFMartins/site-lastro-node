@@ -1,0 +1,431 @@
+/* Lastro Node — site institucional (versão ecobrutalista)
+   Paleta atual do site: fundo cinza-carvão #2e3230 -> #232624,
+   superfície verde #1d4a3a, cinzas #3a3f3c / #474d4a,
+   texto #f2f3ef, borda #565d58, verde-limão #b6f36b.
+   Layout simétrico e fluido, formas arredondadas (28px cards / 36px painéis),
+   glassmorphism (fundo translúcido + blur + borda luminosa), sombras só difusas,
+   pouca granulação, verdes saturados e o resto dessaturado.
+   O logotipo real (monograma LN verde-limão) está embutido abaixo como base64
+   porque o envio ao GitHub por aqui só aceita arquivos de texto.
+   O arquivo original também está na pasta: logo-lastro-node.jpg.
+
+   NOTA: o rastreador invisível de visitas/cliques e o log diário por e-mail
+   dependem de um servidor e NÃO fazem parte desta versão do GitHub. */
+
+:root {
+  --bg: #2e3230;
+  --bg-deep: #232624;
+  --surface: #1d4a3a;
+  --surface-soft: #3a3f3c;
+  --surface-light: #474d4a;
+  --texto: #f2f3ef;
+  --dim: #c2c7c1;
+  --dim-2: #9aa39c;
+  --borda: #565d58;
+  --lima: #b6f36b;
+  --tinta-lima: #17220f;
+  --logo: url("data:image/jpeg;base64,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");
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(1100px 500px at 50% -8%, rgba(242, 243, 239, 0.10), transparent 60%),
+    radial-gradient(700px 420px at 12% 22%, rgba(182, 243, 107, 0.05), transparent 65%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  background-attachment: fixed;
+  color: var(--texto);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Cursor: triângulo verde-limão */
+@media (pointer: fine) {
+  body, a, button, summary {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 2 L24 14 L13 16 L9 26 Z' fill='%23B6F36B' stroke='%23101312' stroke-width='2'/%3E%3C/svg%3E") 4 2, auto;
+  }
+}
+
+#criatura {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+
+h1, h2, h3, .logo-texto, .rotulo-secao, .preco {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+}
+
+h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); line-height: 1.02; letter-spacing: -0.01em; text-transform: uppercase; }
+h1 em { font-style: normal; color: var(--lima); }
+h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.08; text-transform: uppercase; margin: 0.6rem 0 1rem; }
+h3 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.02em; }
+
+a { color: var(--lima); }
+a:hover { color: var(--texto); }
+
+/* Logotipo real (imagem embutida) */
+.logo-redondo {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-image: var(--logo);
+  background-size: cover;
+  background-position: center;
+  border: 2px solid rgba(182, 243, 107, 0.45);
+  flex: none;
+}
+.logo-medalhao {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background-image: var(--logo);
+  background-size: cover;
+  background-position: center;
+  border: 2px solid rgba(182, 243, 107, 0.55);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  margin: 0 auto 1.6rem;
+}
+@media (min-width: 640px) {
+  .logo-medalhao { width: 112px; height: 112px; }
+}
+
+/* Topo */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.4rem;
+  background: rgba(35, 38, 36, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borda);
+}
+.logo-marca { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+.logo-texto { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.06em; color: var(--texto); }
+.logo-texto span { color: var(--lima); }
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  background: rgba(242, 243, 239, 0.05);
+}
+.selo .ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lima);
+  animation: pulso 1.8s ease-in-out infinite;
+}
+@keyframes pulso { 50% { opacity: 0.35; } }
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.5rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: none;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1px solid var(--lima);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-lima { background: var(--lima); color: var(--tinta-lima); box-shadow: 0 8px 28px rgba(182, 243, 107, 0.25); }
+.btn-lima:hover { transform: translateY(-2px); color: var(--tinta-lima); }
+.btn-vidro {
+  background: rgba(242, 243, 239, 0.10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--texto);
+  border-color: rgba(242, 243, 239, 0.35);
+}
+.btn-vidro:hover { background: rgba(242, 243, 239, 0.18); color: var(--texto); }
+.btn-grande { padding: 1rem 1.8rem; font-size: 1.05rem; }
+
+/* Marquee */
+.marquee {
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: rgba(242, 243, 239, 0.04);
+  margin: 2.2rem auto 0;
+  max-width: 1100px;
+}
+.marquee-faixa {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--dim);
+  padding: 0.55rem 0;
+}
+.marquee-faixa b { color: var(--lima); font-weight: 400; margin: 0 0.6rem; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Seções */
+.secao { padding: 4.5rem 1.4rem; max-width: 1100px; margin: 0 auto; text-align: center; }
+.rotulo-secao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--lima);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.rotulo-secao::before, .rotulo-secao::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: var(--lima);
+  opacity: 0.6;
+}
+.secao > p.sub { max-width: 680px; margin: 0 auto 1.8rem; color: var(--dim); }
+.texto-grande { font-size: 1.2rem; max-width: 680px; margin: 0 auto; color: var(--dim); }
+.texto-grande strong { color: var(--texto); }
+
+/* Hero */
+.hero { padding: 4rem 1.4rem 3rem; max-width: 1100px; margin: 0 auto; text-align: center; }
+.blinkies { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.8rem; }
+.blinkie {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  text-transform: lowercase;
+  color: var(--dim);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  background: rgba(242, 243, 239, 0.04);
+}
+.blinkie .ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--lima); animation: pulso 1.6s ease-in-out infinite; }
+.blinkie:nth-child(2) .ponto { animation-delay: 0.5s; }
+.blinkie:nth-child(3) .ponto { animation-delay: 1s; }
+.hero-texto { max-width: 640px; margin: 1.2rem auto 0; color: var(--dim); font-size: 1.1rem; }
+.cta-linha { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin: 1.8rem 0 1.2rem; }
+.hero-conversa { font-family: "IBM Plex Mono", monospace; font-size: 0.95rem; color: var(--dim); max-width: 640px; margin: 0 auto; }
+.status-linha {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--dim-2);
+  margin-top: 1.8rem;
+}
+.status-linha b { color: var(--lima); font-weight: 400; }
+
+/* Faixas REF (referência gráfica) */
+.ref-faixa { max-width: 1100px; margin: 0 auto; padding: 0 1.4rem 4rem; }
+.ref-faixa .ref-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 36px;
+  overflow: hidden;
+  display: block;
+  border: 1px solid var(--borda);
+}
+.ref-faixa .ref-img svg { width: 100%; height: 100%; display: block; }
+@media (min-width: 640px) {
+  .ref-faixa .ref-img { aspect-ratio: 21 / 9; }
+}
+.ref-legenda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--dim-2);
+  margin-top: 0.9rem;
+}
+.ref-legenda b { color: var(--lima); font-weight: 400; }
+.ref-legenda::before, .ref-legenda::after {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--borda);
+}
+
+/* Glassmorphism */
+.glass-card {
+  background: rgba(242, 243, 239, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 243, 239, 0.14);
+  border-radius: 28px;
+  padding: 1.6rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+.glass-panel {
+  background: rgba(29, 74, 58, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(182, 243, 107, 0.28);
+  border-radius: 36px;
+  padding: 3rem 2rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.30);
+  text-align: center;
+}
+.eco-card {
+  background: rgba(242, 243, 239, 0.05);
+  border: 1px solid var(--borda);
+  border-radius: 28px;
+  padding: 1.6rem;
+  text-align: center;
+}
+.eco-panel {
+  background: rgba(29, 74, 58, 0.45);
+  border: 1px solid rgba(182, 243, 107, 0.22);
+  border-radius: 36px;
+  padding: 2.2rem;
+  text-align: center;
+}
+
+/* Grades */
+.grade-2 { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+@media (min-width: 640px) { .grade-2 { grid-template-columns: repeat(2, 1fr); } }
+.grade-4 { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+@media (min-width: 640px) { .grade-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .grade-4 { grid-template-columns: repeat(4, 1fr); } }
+.grade-3 { display: grid; grid-template-columns: 1fr; gap: 1.2rem; align-items: stretch; }
+@media (min-width: 768px) { .grade-3 { grid-template-columns: repeat(3, 1fr); } }
+
+.cartao-num { font-family: "IBM Plex Mono", monospace; color: var(--lima); font-size: 0.85rem; margin-bottom: 0.6rem; text-transform: uppercase; }
+.glass-card h3, .eco-card h3 { margin-bottom: 0.5rem; }
+.glass-card p, .eco-card p { color: var(--dim); }
+.glass-card p strong, .eco-card p strong { color: var(--texto); }
+
+.nota-midia-pequena {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--dim-2);
+  max-width: 720px;
+  margin: 1.8rem auto 0;
+}
+.nota-midia-pequena strong { color: var(--dim); font-weight: 400; }
+
+/* Preços */
+.instrucao {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.9rem;
+  color: var(--dim);
+  margin-bottom: 1.6rem;
+}
+.conta-pacote {
+  max-width: 760px;
+  margin: 0 auto 2rem;
+  border: 1px solid rgba(182, 243, 107, 0.35);
+  background: rgba(182, 243, 107, 0.07);
+  border-radius: 28px;
+  padding: 1.4rem 1.6rem;
+  font-size: 1.05rem;
+}
+.conta-pacote strong { color: var(--lima); }
+.preco { font-size: 2.2rem; font-weight: 700; color: var(--lima); margin: 0.4rem 0 0.2rem; }
+.preco span { font-size: 1rem; color: var(--texto); }
+.preco-nota { font-size: 0.9rem; color: var(--dim-2); margin-bottom: 0.8rem; }
+.tagline-plano { font-size: 1rem; color: var(--texto); margin-bottom: 1.2rem; }
+.plano-destaque { border-color: rgba(182, 243, 107, 0.55); }
+
+/* Itens expansíveis */
+.itens details { border-top: 1px solid rgba(242, 243, 239, 0.16); padding: 0.65rem 0; text-align: left; }
+.itens details:last-child { border-bottom: 1px solid rgba(242, 243, 239, 0.16); }
+.itens summary { list-style: none; font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
+.itens summary::-webkit-details-marker { display: none; }
+.itens summary .seta { color: var(--lima); display: inline-block; transition: transform 0.15s ease; font-size: 0.8rem; }
+.itens details[open ] summary .seta { transform: rotate(90deg); }
+.itens details p { font-size: 0.95rem; color: var(--dim); padding: 0.45rem 0 0.2rem 1.3rem; }
+.faq { max-width: 768px; margin: 0 auto; text-align: left; }
+.faq details { border-top: 1px solid rgba(242, 243, 239, 0.16); padding: 1rem 0.4rem; }
+.faq details:last-child { border-bottom: 1px solid rgba(242, 243, 239, 0.16); }
+.faq summary { list-style: none; font-weight: 600; font-size: 1.05rem; display: flex; align-items: center; gap: 0.6rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .seta { color: var(--lima); transition: transform 0.15s ease; font-size: 0.85rem; }
+.faq details[open ] summary .seta { transform: rotate(90deg); }
+.faq details p { font-size: 0.98rem; color: var(--dim); padding: 0.5rem 0 0.2rem 1.5rem; max-width: 640px; }
+
+/* Setup */
+.painel-setup { margin-top: 2rem; }
+.painel-setup h3 { color: var(--lima); margin-bottom: 0.6rem; }
+.painel-setup .setup-intro { color: var(--dim); max-width: 640px; margin: 0 auto 1.4rem; }
+.painel-setup ul { list-style: none; display: grid; grid-template-columns: 1fr; gap: 0.9rem; text-align: left; }
+@media (min-width: 640px) { .painel-setup ul { grid-template-columns: repeat(2, 1fr); } }
+.painel-setup li { border: 1px solid rgba(242, 243, 239, 0.12); border-radius: 20px; padding: 0.9rem 1.1rem; background: rgba(242, 243, 239, 0.04); }
+.painel-setup li strong { display: block; font-size: 0.98rem; }
+.painel-setup li span { color: var(--dim); font-size: 0.9rem; }
+.painel-setup li.base-pronta { display: flex; align-items: center; justify-content: center; text-align: center; color: var(--lima); font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.setup-nota { margin-top: 1.1rem; color: var(--dim-2); font-size: 0.9rem; }
+
+/* Verba de mídia */
+.caixa-midia { max-width: 760px; margin: 2rem auto 0; border: 1px solid var(--borda); border-radius: 28px; padding: 1.4rem 1.6rem; background: rgba(242, 243, 239, 0.04); }
+.caixa-midia strong { color: var(--lima); }
+.linha-final { font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; color: var(--dim); margin-top: 1.6rem; }
+
+/* Referências de trabalho (vazia) */
+.quadro-reservado {
+  min-height: 224px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--borda);
+  border-radius: 28px;
+  background: rgba(242, 243, 239, 0.03);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.9rem;
+  text-transform: lowercase;
+  letter-spacing: 0.08em;
+  color: var(--dim-2);
+}
+@media (min-width: 640px) { .quadro-reservado { min-height: 256px; } }
+
+/* CTA final */
+.cta-final { padding: 4.5rem 1.4rem; max-width: 1100px; margin: 0 auto; }
+.cta-final h2 { font-size: clamp(2rem, 6vw, 3.6rem); }
+.cta-final .cta-linha { margin-top: 1.6rem; }
+.cta-final-handle { font-family: "IBM Plex Mono", monospace; color: var(--lima); font-size: 1rem; margin-top: 1.6rem; }
+
+/* Rodapé */
+.rodape { border-top: 1px solid var(--borda); padding: 2rem 1.4rem; text-align: center; font-size: 0.9rem; color: var(--dim-2); }
+.rodape .rodape-marca { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-bottom: 0.5rem; font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: 0.06em; color: var(--texto); }
+.rodape .rodape-marca span { color: var(--lima); }
+.rodape .blinkies { justify-content: center; margin: 1rem 0 0; }
+
+@media (max-width: 640px) {
+  .selo { display: none; }
+  .secao { padding-left: 1rem; padding-right: 1rem; }
+  .hero { padding-left: 1rem; padding-right: 1rem; }
+  .glass-panel { padding: 2.2rem 1.4rem; }
+}
