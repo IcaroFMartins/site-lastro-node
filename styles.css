@@ -1,7 +1,7 @@
 /* Lastro Node — site institucional (versão ecobrutalista)
-   Paleta atual do site: fundo cinza-carvão #2e3230 -> #232624,
-   superfície verde #1d4a3a, cinzas #3a3f3c / #474d4a,
-   texto #f2f3ef, borda #565d58, verde-limão #b6f36b.
+   Paleta do manual de marca (adotada em 07/12/2026): fundo abissal #050F1F,
+   superfície verde-petróleo #174042, texto #EAF0E6, lima #8FB61F.
+   Tons atenuados de texto e borda usam o #EAF0E6 com opacidade.
    Layout simétrico e fluido, formas arredondadas (28px cards / 36px painéis),
    superfícies opacas no lugar do blur (removido em 07/12/2026 por desempenho),
    sombras só difusas,
@@ -14,17 +14,17 @@
    dependem de um servidor e NÃO fazem parte desta versão do GitHub. */
 
 :root {
-  --bg: #2e3230;
-  --bg-deep: #232624;
-  --surface: #1d4a3a;
-  --surface-soft: #3a3f3c;
-  --surface-light: #474d4a;
-  --texto: #f2f3ef;
-  --dim: #c2c7c1;
-  --dim-2: #9aa39c;
-  --borda: #565d58;
-  --lima: #b6f36b;
-  --tinta-lima: #17220f;
+  --bg: #050F1F;
+  --bg-deep: #050F1F;
+  --surface: #174042;
+  --surface-soft: #174042;
+  --surface-light: #174042;
+  --texto: #EAF0E6;
+  --dim: rgba(234, 240, 230, 0.72);
+  --dim-2: rgba(234, 240, 230, 0.55);
+  --borda: rgba(234, 240, 230, 0.22);
+  --lima: #8FB61F;
+  --tinta-lima: #050F1F;
   --logo: url("logo-lastro-node.svg");
 }
 
@@ -34,8 +34,8 @@ html { scroll-behavior: smooth; }
 
 body {
   background:
-    radial-gradient(1100px 500px at 50% -8%, rgba(242, 243, 239, 0.10), transparent 60%),
-    radial-gradient(700px 420px at 12% 22%, rgba(182, 243, 107, 0.05), transparent 65%),
+    radial-gradient(1100px 500px at 50% -8%, rgba(234, 240, 230, 0.10), transparent 60%),
+    radial-gradient(700px 420px at 12% 22%, rgba(143, 182, 31, 0.05), transparent 65%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
   background-attachment: fixed;
   color: var(--texto);
@@ -48,7 +48,7 @@ body {
 /* Cursor: triângulo verde-limão */
 @media (pointer: fine) {
   body, a, button, summary {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 2 L24 14 L13 16 L9 26 Z' fill='%23B6F36B' stroke='%23101312' stroke-width='2'/%3E%3C/svg%3E") 4 2, auto;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 2 L24 14 L13 16 L9 26 Z' fill='%238FB61F' stroke='%23050F1F' stroke-width='2'/%3E%3C/svg%3E") 4 2, auto;
   }
 }
 
@@ -82,7 +82,7 @@ a:hover { color: var(--texto); }
   background-image: var(--logo);
   background-size: cover;
   background-position: center;
-  border: 2px solid rgba(182, 243, 107, 0.45);
+  border: 2px solid rgba(143, 182, 31, 0.45);
   flex: none;
 }
 .logo-medalhao {
@@ -93,7 +93,7 @@ a:hover { color: var(--texto); }
   background-image: var(--logo);
   background-size: cover;
   background-position: center;
-  border: 2px solid rgba(182, 243, 107, 0.55);
+  border: 2px solid rgba(143, 182, 31, 0.55);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
   margin: 0 auto 1.6rem;
 }
@@ -111,7 +111,7 @@ a:hover { color: var(--texto); }
   justify-content: space-between;
   gap: 1.4rem;
   padding: 0.9rem 1.6rem;
-  background: rgba(16, 19, 18, 0.96);
+  background: rgba(5, 15, 31, 0.96);
   border-bottom: 1px solid var(--borda);
 }
 .logo-marca { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
@@ -134,14 +134,14 @@ a:hover { color: var(--texto); }
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 .btn svg { width: 20px; height: 20px; flex: none; }
-.btn-lima { background: var(--lima); color: var(--tinta-lima); box-shadow: 0 8px 28px rgba(182, 243, 107, 0.25); }
+.btn-lima { background: var(--lima); color: var(--tinta-lima); box-shadow: 0 8px 28px rgba(143, 182, 31, 0.25); }
 .btn-lima:hover { transform: translateY(-2px); color: var(--tinta-lima); }
 .btn-vidro {
-  background: #3a3f3c;
+  background: #174042;
   color: var(--texto);
-  border-color: rgba(242, 243, 239, 0.35);
+  border-color: rgba(234, 240, 230, 0.35);
 }
-.btn-vidro:hover { background: #474d4a; color: var(--texto); }
+.btn-vidro:hover { background: #174042; border-color: var(--lima); color: var(--texto); }
 .btn-grande { padding: 1rem 1.8rem; font-size: 1.05rem; }
 
 /* Marquee */
@@ -149,7 +149,7 @@ a:hover { color: var(--texto); }
   overflow: hidden;
   border: 1px solid var(--borda);
   border-radius: 999px;
-  background: rgba(242, 243, 239, 0.04);
+  background: rgba(234, 240, 230, 0.04);
   margin: 2.2rem auto 0;
   max-width: 1100px;
 }
@@ -203,7 +203,7 @@ a:hover { color: var(--texto); }
   border: 1px solid var(--borda);
   border-radius: 999px;
   padding: 0.35rem 0.8rem;
-  background: rgba(242, 243, 239, 0.04);
+  background: rgba(234, 240, 230, 0.04);
 }
 .blinkie .ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--lima); animation: pulso 1.6s ease-in-out infinite; }
 .blinkie:nth-child(2) .ponto { animation-delay: 0.5s; }
@@ -256,30 +256,30 @@ a:hover { color: var(--texto); }
 /* Glassmorphism */
 .glass-card {
   background: #333836;
-  border: 1px solid rgba(242, 243, 239, 0.14);
+  border: 1px solid rgba(234, 240, 230, 0.14);
   border-radius: 28px;
   padding: 1.6rem;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
   text-align: center;
 }
 .glass-panel {
-  background: #1d4a3a;
-  border: 1px solid rgba(182, 243, 107, 0.28);
+  background: #174042;
+  border: 1px solid rgba(143, 182, 31, 0.28);
   border-radius: 36px;
   padding: 3rem 2rem;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.30);
   text-align: center;
 }
 .eco-card {
-  background: rgba(242, 243, 239, 0.05);
+  background: rgba(234, 240, 230, 0.05);
   border: 1px solid var(--borda);
   border-radius: 28px;
   padding: 1.6rem;
   text-align: center;
 }
 .eco-panel {
-  background: rgba(29, 74, 58, 0.45);
-  border: 1px solid rgba(182, 243, 107, 0.22);
+  background: rgba(23, 64, 66, 0.45);
+  border: 1px solid rgba(143, 182, 31, 0.22);
   border-radius: 36px;
   padding: 2.2rem;
   text-align: center;
@@ -318,8 +318,8 @@ a:hover { color: var(--texto); }
 .conta-pacote {
   max-width: 760px;
   margin: 0 auto 2rem;
-  border: 1px solid rgba(182, 243, 107, 0.35);
-  background: rgba(182, 243, 107, 0.07);
+  border: 1px solid rgba(143, 182, 31, 0.35);
+  background: rgba(143, 182, 31, 0.07);
   border-radius: 28px;
   padding: 1.4rem 1.6rem;
   font-size: 1.05rem;
@@ -329,19 +329,19 @@ a:hover { color: var(--texto); }
 .preco span { font-size: 1rem; color: var(--texto); }
 .preco-nota { font-size: 0.9rem; color: var(--dim-2); margin-bottom: 0.8rem; }
 .tagline-plano { font-size: 1rem; color: var(--texto); margin-bottom: 1.2rem; }
-.plano-destaque { border-color: rgba(182, 243, 107, 0.55); }
+.plano-destaque { border-color: rgba(143, 182, 31, 0.55); }
 
 /* Itens expansíveis */
-.itens details { border-top: 1px solid rgba(242, 243, 239, 0.16); padding: 0.65rem 0; text-align: left; }
-.itens details:last-child { border-bottom: 1px solid rgba(242, 243, 239, 0.16); }
+.itens details { border-top: 1px solid rgba(234, 240, 230, 0.16); padding: 0.65rem 0; text-align: left; }
+.itens details:last-child { border-bottom: 1px solid rgba(234, 240, 230, 0.16); }
 .itens summary { list-style: none; font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
 .itens summary::-webkit-details-marker { display: none; }
 .itens summary .seta { color: var(--lima); display: inline-block; transition: transform 0.15s ease; font-size: 0.8rem; }
 .itens details[open ] summary .seta { transform: rotate(90deg); }
 .itens details p { font-size: 0.95rem; color: var(--dim); padding: 0.45rem 0 0.2rem 1.3rem; }
 .faq { max-width: 768px; margin: 0 auto; text-align: left; }
-.faq details { border-top: 1px solid rgba(242, 243, 239, 0.16); padding: 1rem 0.4rem; }
-.faq details:last-child { border-bottom: 1px solid rgba(242, 243, 239, 0.16); }
+.faq details { border-top: 1px solid rgba(234, 240, 230, 0.16); padding: 1rem 0.4rem; }
+.faq details:last-child { border-bottom: 1px solid rgba(234, 240, 230, 0.16); }
 .faq summary { list-style: none; font-weight: 600; font-size: 1.05rem; display: flex; align-items: center; gap: 0.6rem; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary .seta { color: var(--lima); transition: transform 0.15s ease; font-size: 0.85rem; }
@@ -354,14 +354,14 @@ a:hover { color: var(--texto); }
 .painel-setup .setup-intro { color: var(--dim); max-width: 640px; margin: 0 auto 1.4rem; }
 .painel-setup ul { list-style: none; display: grid; grid-template-columns: 1fr; gap: 0.9rem; text-align: left; }
 @media (min-width: 640px) { .painel-setup ul { grid-template-columns: repeat(2, 1fr); } }
-.painel-setup li { border: 1px solid rgba(242, 243, 239, 0.12); border-radius: 20px; padding: 0.9rem 1.1rem; background: rgba(242, 243, 239, 0.04); }
+.painel-setup li { border: 1px solid rgba(234, 240, 230, 0.12); border-radius: 20px; padding: 0.9rem 1.1rem; background: rgba(234, 240, 230, 0.04); }
 .painel-setup li strong { display: block; font-size: 0.98rem; }
 .painel-setup li span { color: var(--dim); font-size: 0.9rem; }
 .painel-setup li.base-pronta { display: flex; align-items: center; justify-content: center; text-align: center; color: var(--lima); font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em; }
 .setup-nota { margin-top: 1.1rem; color: var(--dim-2); font-size: 0.9rem; }
 
 /* Verba de mídia */
-.caixa-midia { max-width: 760px; margin: 2rem auto 0; border: 1px solid var(--borda); border-radius: 28px; padding: 1.4rem 1.6rem; background: rgba(242, 243, 239, 0.04); }
+.caixa-midia { max-width: 760px; margin: 2rem auto 0; border: 1px solid var(--borda); border-radius: 28px; padding: 1.4rem 1.6rem; background: rgba(234, 240, 230, 0.04); }
 .caixa-midia strong { color: var(--lima); }
 .linha-final { font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; color: var(--dim); margin-top: 1.6rem; }
 
@@ -373,7 +373,7 @@ a:hover { color: var(--texto); }
   justify-content: center;
   border: 1px dashed var(--borda);
   border-radius: 28px;
-  background: rgba(242, 243, 239, 0.03);
+  background: rgba(234, 240, 230, 0.03);
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.9rem;
   text-transform: lowercase;

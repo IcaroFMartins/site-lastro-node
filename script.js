@@ -13,7 +13,7 @@
 
   var canvas = document.getElementById("criatura");
   var ctx = canvas.getContext("2d");
-  var LIMA = "#B6F36B";
+  var LIMA = "#8FB61F";
   var SEGMENTOS = 7;       // cabeça + corpo (sem rabo)
   var ESPACO = 16;         // distância entre segmentos
   var DESLOCAMENTO = 64;   // a criatura caminha ao lado do ponteiro, não em cima
