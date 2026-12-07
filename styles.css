@@ -429,3 +429,20 @@ a:hover { color: var(--texto); }
   .hero { padding-left: 1rem; padding-right: 1rem; }
   .glass-panel { padding: 2.2rem 1.4rem; }
 }
+
+/* Navegação por âncoras, acessibilidade e consistência */
+.menu-principal { display: flex; align-items: center; gap: 1.1rem; }
+.menu-principal a { color: var(--dim); text-decoration: none; font: 500 .78rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .04em; }
+.menu-principal a:hover, .menu-principal a:focus-visible { color: var(--lima); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--lima); outline-offset: 4px; border-radius: 4px; }
+section[id] { scroll-margin-top: 28px; }
+@media (max-width: 760px) {
+  .topo { flex-wrap: wrap; padding: .8rem 1rem; }
+  .menu-principal { order: 3; width: 100%; overflow-x: auto; gap: 1rem; padding: .35rem 0; }
+  .menu-principal a { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .marquee-faixa { animation: none !important; transform: none !important; }
+}

@@ -9,6 +9,15 @@ seções numeradas 01–06 e faixas de referência gráfica REF. 01–03 ao long
 página. O logotipo real (monograma LN verde-limão) está embutido no CSS como
 base64; o arquivo original também está na pasta: `logo-lastro-node.jpg`.
 
+## Melhorias desta revisão
+
+- Navegação por âncoras no cabeçalho (Serviços, Processo, Formatos, Contato).
+- Foco visível para teclado com anel verde-limão (`:focus-visible`).
+- `scroll-margin-top` de 28px nos alvos de âncora.
+- Regras de `prefers-reduced-motion` zerando transições e animações.
+- Metadados `theme-color`, Open Graph e Twitter Card (sem `og:image`, pois não
+  há URL pública estável).
+
 ## Publicação
 
 Site estático. Para publicar no GitHub Pages: em **Settings → Pages**, escolha a branch `main` e a pasta `/ (root)`.
@@ -25,6 +34,8 @@ Site estático. Para publicar no GitHub Pages: em **Settings → Pages**, escolh
   dispositivo com mouse e sem redução de movimento. O cursor de verdade é o
   triângulo verde-limão definido no CSS.
 - `logo-lastro-node.jpg` — logotipo original (o site usa a cópia embutida no CSS).
+  O logotipo continua embutido em base64 no CSS de propósito: o envio ao GitHub
+  por aqui só aceita arquivos de texto, então o arquivo binário não passaria.
 
 ## Conteúdo
 
@@ -42,3 +53,8 @@ Site estático. Para publicar no GitHub Pages: em **Settings → Pages**, escolh
 - Tráfego pago no Meta Ads e no Google Ads.
 - CTAs: WhatsApp Business e DM no Instagram (@lastronode).
 
+## Nota
+
+O rastreador invisível de visitas/cliques e o log diário por e-mail dependem de
+um servidor e **não** fazem parte desta versão do GitHub. Eles só existem na
+versão hospedada do site.
