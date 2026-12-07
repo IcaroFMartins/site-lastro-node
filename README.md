@@ -40,8 +40,11 @@ Site estático. Para publicar no GitHub Pages: em **Settings → Pages**, escolh
 - `pixel.js` — Meta Pixel (ID 1458404479739342): PageView em todas as páginas,
   Contact nos cliques de WhatsApp, InstagramClick nos cliques do Instagram e
   Lead no envio do orçamento. Não há CAPI nesta versão.
-- `firebase-config.js` — configuração do app web Firebase (chave pública de
-  cliente; a segurança vem das regras do Firestore).
+- `firebase-config.js` — configuração do app web Firebase. A chave da API
+  **não fica no repositório**: o arquivo guarda só o marcador
+  `SUA_API_KEY_AQUI` e a chave real é inserida na hora do deploy pelo script
+  local de publicação. Nunca cole a chave real aqui. Os demais campos são
+  identificadores públicos e ficam no repositório.
 - `firestore.rules` — regras fechadas: só a coleção `orcamentos` é usada pelo
   site; criar é aberto, ler/atualizar/apagar é só para administradores.
 - `logo-lastro-node.svg` — monograma LN em vetor (cabeçalho, medalhão do hero
