@@ -42,8 +42,3 @@ Site estático. Para publicar no GitHub Pages: em **Settings → Pages**, escolh
 - Tráfego pago no Meta Ads e no Google Ads.
 - CTAs: WhatsApp Business e DM no Instagram (@lastronode).
 
-## Nota
-
-O rastreador invisível de visitas/cliques e o log diário por e-mail dependem de
-um servidor e **não** fazem parte desta versão do GitHub. Eles só existem na
-versão hospedada do site.
