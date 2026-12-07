@@ -1,0 +1,93 @@
+rules_version = '2';
+
+// Regras do Firestore — Lastro Node
+// Substituem o modo de teste aberto. Só quem está logado e autorizado consegue
+// ler ou escrever, e cada coleção tem a sua regra. No final, tudo o que não
+// foi liberado acima é negado por padrão.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // E-mail de quem está logado (vem do token de autenticação).
+    function email() {
+      return request.auth.token.email;
+    }
+
+    // Verdadeiro quando quem está logado é um administrador da Lastro Node.
+    function isAdmin() {
+      return request.auth != null
+        && (email() == "lastronode@gmail.com" || email() == "martins.icarof@gmail.com");
+    }
+
+    // Verdadeiro quando quem está logado é o dono do projeto (pelo clienteEmail).
+    function isDonoDoProjeto(projetoId) {
+      return request.auth != null
+        && get(/databases/$(database)/documents/projetos/$(projetoId)).data.clienteEmail == email();
+    }
+
+    // --- Orçamentos: qualquer pessoa pode enviar (até sem login) ---
+    // Ler, atualizar ou apagar só os administradores.
+    match /orcamentos/{orcamentoId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // --- Projetos, entregas e relatórios ---
+    // Ler: só quem está logado e é o dono do projeto (clienteEmail) ou admin.
+    // Criar, atualizar ou apagar: só admin.
+    match /projetos/{projetoId} {
+      allow read: if request.auth != null
+        && (resource.data.clienteEmail == email() || isAdmin());
+      allow create, update, delete: if isAdmin();
+
+      // Itens do checklist do projeto: mesma lógica do projeto.
+      // Ler: dono do projeto ou admin. Escrever: só admin.
+      match /itens/{itemId} {
+        allow read: if request.auth != null && (isDonoDoProjeto(projetoId) || isAdmin());
+        allow create, update, delete: if isAdmin();
+      }
+    }
+
+    // Entregas e relatórios ficam ligados a um projeto pelo campo projetoId.
+    // Ler: só quem está logado e é o dono do projeto ou admin.
+    // Criar, atualizar ou apagar: só admin.
+    match /entregas/{entregaId} {
+      allow read: if request.auth != null
+        && (isDonoDoProjeto(resource.data.projetoId) || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /relatorios/{relatorioId} {
+      allow read: if request.auth != null
+        && (isDonoDoProjeto(resource.data.projetoId) || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    // --- Yalu: clientes e agendamentos (módulo interno de estudo) ---
+    // Ler, criar e atualizar: qualquer pessoa logada.
+    // Apagar: só admin.
+    match /yalu-clientes/{clienteId} {
+      allow read, create, update: if request.auth != null;
+      allow delete: if isAdmin();
+    }
+
+    match /yalu-agendamentos/{agendamentoId} {
+      allow read, create, update: if request.auth != null;
+      allow delete: if isAdmin();
+    }
+
+    // --- Mural de testes (estudo) ---
+    // Ler: qualquer pessoa. Criar e atualizar: só quem está logado.
+    // Apagar: só admin.
+    match /mural-testes/{mensagemId} {
+      allow read: if true;
+      allow create, update: if request.auth != null;
+      allow delete: if isAdmin();
+    }
+
+    // --- Regra final: tudo o que não foi liberado acima é negado. ---
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

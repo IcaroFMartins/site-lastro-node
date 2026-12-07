@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<title>Yalu Brasil — Cadastro e agendamentos · Lastro Node</title>
+<style>
+  :root { --bg:#101312; --panel:#183B32; --lime:#B6F36B; --white:#F2F3EF; --gray:#929A95; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--white); font-family:"Inter", system-ui, sans-serif; padding:24px; line-height:1.5; }
+  main { max-width:640px; margin:0 auto; }
+  h1 { font-size:1.6rem; margin-bottom:4px; }
+  h1 span { color:var(--lime); }
+  p.sub { color:var(--gray); margin-bottom:24px; }
+  section { background:linear-gradient(180deg, rgba(242,243,239,0.09), rgba(29,74,58,0.55)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(182,243,107,0.28); border-radius:28px; padding:20px; margin-bottom:16px; box-shadow:0 20px 50px rgba(0,0,0,0.30), inset 0 1px 0 rgba(242,243,239,0.18); }
+  h2 { font-size:1.1rem; margin-bottom:12px; }
+  label { font-size:.9rem; color:var(--gray); display:block; margin-bottom:4px; }
+  input, select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(242,243,239,.25); background:rgba(242,243,239,0.06); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); color:var(--white); margin-bottom:10px; font-size:1rem; }
+  button { background:var(--lime); color:#101312; border:none; border-radius:999px; padding:10px 18px; font-weight:700; cursor:pointer; margin:4px 4px 4px 0; font-size:.95rem; }
+  button.sec { background:rgba(242,243,239,0.08); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); color:var(--white); border:1px solid rgba(242,243,239,0.26); box-shadow:inset 0 1px 0 rgba(242,243,239,0.18); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  #status { font-size:.9rem; color:var(--gray); margin-bottom:12px; min-height:1.2em; }
+  #status b { color:var(--lime); }
+  ul { list-style:none; }
+  li { background:rgba(242,243,239,0.05); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(242,243,239,0.14); border-radius:14px; padding:10px 12px; margin-bottom:8px; box-shadow:inset 0 1px 0 rgba(242,243,239,0.10); }
+  li small { color:var(--gray); display:block; margin-top:4px; }
+  li .acoes { margin-top:8px; }
+  li .acoes button { padding:6px 12px; font-size:.85rem; }
+  .aviso { font-size:.85rem; color:var(--gray); background:rgba(182,243,107,0.06); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px dashed rgba(182,243,107,.5); border-radius:12px; padding:12px; margin-bottom:16px; }
+  a { color:var(--lime); }
+  h1, h2, h3, h4 { font-family:"Space Grotesk","Inter",sans-serif; }
+  label, .status-tag, .progresso-num, .checklist .contagem, .desde { font-family:"IBM Plex Mono", monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Yalu Brasil <span>Cadastro e agendamentos</span></h1>
+  <p class="sub">Módulo interno de estudo da Lastro Node para a Yalu Brasil. Não é parte do site público.</p>
+  <div class="aviso">Este é o <b>módulo de estudo da Yalu</b>: serve para aprender a usar Auth e Firestore com um caso real de estudo. Hayane Miranda é <b>massoterapeuta</b> — não apresentar como fisioterapeuta formada.</div>
+
+  <section>
+    <h2>Login</h2>
+    <div id="status">Verificando login…</div>
+    <div id="area-login">
+      <input type="email" id="email" placeholder="E-mail" autocomplete="email">
+      <input type="password" id="senha" placeholder="Senha" autocomplete="current-password">
+      <button id="btn-entrar">Entrar com e-mail</button>
+      <button id="btn-google" class="sec">Entrar com Google</button>
+    </div>
+    <div id="area-logado" style="display:none">
+      <button id="btn-sair" class="sec">Sair</button>
+    </div>
+  </section>
+
+  <div id="area-yalu" style="display:none">
+    <section>
+      <h2>1 · Cadastro de clientes</h2>
+      <input type="text" id="cliente-nome" placeholder="Nome" maxlength="120">
+      <input type="tel" id="cliente-telefone" placeholder="Telefone / WhatsApp" maxlength="30">
+      <label for="cliente-servico">Serviço</label>
+      <select id="cliente-servico">
+        <option>Massagem</option>
+        <option>Manicure/Pedicure</option>
+        <option>Spa dos Pés</option>
+        <option>Lash lifting</option>
+        <option>Brow lamination</option>
+        <option>Outro</option>
+      </select>
+      <button id="btn-cadastrar-cliente">Cadastrar cliente</button>
+      <ul id="lista-clientes" style="margin-top:14px"></ul>
+    </section>
+
+    <section>
+      <h2>2 · Agendamentos</h2>
+      <label for="ag-cliente">Cliente</label>
+      <select id="ag-cliente"></select>
+      <label for="ag-profissional">Profissional</label>
+      <select id="ag-profissional">
+        <option>Hayane Miranda</option>
+        <option>Kathlyn Carvalho</option>
+      </select>
+      <label for="ag-servico">Serviço</label>
+      <select id="ag-servico">
+        <option>Massagem</option>
+        <option>Manicure/Pedicure</option>
+        <option>Spa dos Pés</option>
+        <option>Lash lifting</option>
+        <option>Brow lamination</option>
+        <option>Outro</option>
+      </select>
+      <label for="ag-data">Data</label>
+      <input type="date" id="ag-data">
+      <label for="ag-hora">Hora</label>
+      <input type="time" id="ag-hora">
+      <button id="btn-agendar">Criar agendamento</button>
+      <ul id="lista-agendamentos" style="margin-top:14px"></ul>
+    </section>
+
+    <section>
+      <h2>3 · Histórico</h2>
+      <ul id="lista-historico"></ul>
+    </section>
+  </div>
+
+  <p class="sub"><a href="/">← Voltar para o site</a></p>
+</main>
+<script src="firebase-config.js"></script>
+<script type="module" src="yalu.js"></script>
+</body>
+</html>

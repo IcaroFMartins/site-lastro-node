@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<title>Pedir orçamento · Lastro Node</title>
+<style>
+  :root { --bg:#101312; --panel:#183B32; --lime:#B6F36B; --white:#F2F3EF; --gray:#929A95; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--white); font-family:"Inter", system-ui, sans-serif; padding:24px; line-height:1.5; }
+  main { max-width:640px; margin:0 auto; }
+  h1 { font-size:1.6rem; margin-bottom:4px; }
+  h1 span { color:var(--lime); }
+  p.sub { color:var(--gray); margin-bottom:24px; }
+  section { background:linear-gradient(180deg, rgba(242,243,239,0.09), rgba(29,74,58,0.55)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(182,243,107,0.28); border-radius:28px; padding:20px; margin-bottom:16px; box-shadow:0 20px 50px rgba(0,0,0,0.30), inset 0 1px 0 rgba(242,243,239,0.18); }
+  h2 { font-size:1.1rem; margin-bottom:12px; }
+  label { display:block; font-size:.9rem; color:var(--gray); margin-bottom:4px; }
+  input, select, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(242,243,239,.25); background:rgba(242,243,239,0.06); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); color:var(--white); margin-bottom:10px; font-size:1rem; font-family:inherit; }
+  select option { background:var(--bg); color:var(--white); }
+  textarea { min-height:110px; resize:vertical; }
+  button { background:var(--lime); color:#101312; border:none; border-radius:999px; padding:10px 18px; font-weight:700; cursor:pointer; margin:4px 4px 4px 0; font-size:.95rem; }
+  #status { font-size:.9rem; color:var(--gray); margin-bottom:12px; min-height:1.2em; }
+  #status b { color:var(--lime); }
+  #confirmacao { display:none; border:1px dashed rgba(182,243,107,.5); border-radius:12px; padding:12px; margin-bottom:16px; }
+  #confirmacao b { color:var(--lime); }
+  a { color:var(--lime); }
+  h1, h2, h3, h4 { font-family:"Space Grotesk","Inter",sans-serif; }
+  label, .status-tag, .progresso-num, .checklist .contagem, .desde { font-family:"IBM Plex Mono", monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pedir <span>orçamento</span></h1>
+  <p class="sub">Conta pra gente o que você precisa. Não precisa de login: é só preencher e enviar — a gente volta com uma proposta.</p>
+
+  <section>
+    <h2>Seu pedido</h2>
+    <div id="status"></div>
+    <div id="confirmacao"><b>Pedido enviado!</b> Obrigado pelo contato. A Lastro Node vai responder com uma proposta — fica de olho no seu e-mail e no WhatsApp.</div>
+    <form id="form-orcamento">
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" placeholder="Seu nome" autocomplete="name">
+
+      <label for="whatsapp">WhatsApp</label>
+      <input type="tel" id="whatsapp" placeholder="(51) 99999-9999" autocomplete="tel">
+
+      <label for="email">E-mail</label>
+      <input type="email" id="email" placeholder="voce@exemplo.com" autocomplete="email">
+
+      <label for="servico">Serviço de interesse</label>
+      <select id="servico">
+        <option value="Pacote Completo — R$ 1.640/mês">Pacote Completo — R$ 1.640/mês</option>
+        <option value="Gestão Social — R$ 950/mês">Gestão Social — R$ 950/mês</option>
+        <option value="Gestão de Tráfego — R$ 850/mês">Gestão de Tráfego — R$ 850/mês</option>
+        <option value="Outro / sob medida">Outro / sob medida</option>
+      </select>
+
+      <label for="mensagem">Mensagem</label>
+      <textarea id="mensagem" placeholder="Conta um pouco do que você precisa…" maxlength="1000"></textarea>
+
+      <button type="submit">Enviar pedido de orçamento</button>
+    </form>
+  </section>
+
+  <p class="sub"><a href="/">← Voltar para o site</a> · Prefere falar direto? Chama no <a href="https://wa.me/5551981009809" target="_blank" rel="noopener">WhatsApp</a>.</p>
+</main>
+<script src="firebase-config.js"></script>
+<script type="module" src="orcamento.js"></script>
+</body>
+</html>

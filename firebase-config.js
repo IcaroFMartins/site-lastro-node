@@ -1,0 +1,1 @@
+const firebaseConfig = {"apiKey":"AIzaSyAU9saM7JbOUg7y74zb29nlut2UHqGBHRk","authDomain":"lastro-node.firebaseapp.com","projectId":"lastro-node","storageBucket":"lastro-node.firebasestorage.app","messagingSenderId":"1048253486557","appId":"1:1048253486557:web:49fdb8de6aebd04c0b1234"};
