@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <canvas id="criatura" aria-hidden="true"></canvas>
@@ -40,16 +40,14 @@
   <button class="btn-entrar" id="btn-entrar" type="button">Entrar</button>
 </header>
 
-<!-- Sugestão de login: Google funciona; Meta ainda precisa ser configurado.
-     Quem prefere continuar sem login pode seguir navegando normalmente. -->
+<!-- Sugestão de login: só Google. Quem prefere continuar sem login
+     pode seguir navegando normalmente. -->
 <div class="modal-login" id="modal-login" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-login">
   <div class="painel-login">
     <button class="fechar-login" id="fechar-login" type="button" aria-label="Fechar">×</button>
     <h2 id="titulo-login">Entrar para acompanhar</h2>
     <p>Entra para acompanhar teus projetos, entregas e relatórios. Se preferir, continua navegando sem login.</p>
     <button class="btn-login btn-google" id="login-google" type="button">Entrar com Google</button>
-    <button class="btn-login btn-meta" id="login-meta" type="button">Entrar com Meta <span>em breve</span></button>
-    <p class="nota-meta" id="nota-meta" hidden>Para entrar com Meta, a Lastro Node ainda precisa criar o aplicativo no Meta for Developers. Por enquanto, usa o Google ou continua sem login.</p>
     <button class="btn-login btn-sem-login" id="login-sem-login" type="button">Continuar sem login</button>
     <p class="erro-login" id="erro-login" hidden></p>
   </div>
@@ -475,6 +473,6 @@ document.querySelectorAll('.itens').forEach(function (grupo) {
 });
 </script>
 <script src="firebase-config.js"></script>
-<script type="module" src="login.js"></script>
+<script type="module" src="login.js?v=2"></script>
 </body>
 </html>

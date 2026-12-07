@@ -1,9 +1,7 @@
 // Sugestão de login do cabeçalho — Lastro Node
-// Google funciona via Firebase Auth. Meta ainda não está configurado
-// (precisa do aplicativo no Meta for Developers) e aparece como "em breve".
-// Quem escolhe continuar sem login tem a preferência guardada no navegador
-// e registrada de forma anônima no Firestore (coleção preferencias-acesso),
-// sem nenhum dado pessoal.
+// Só Google, via Firebase Auth. Quem escolhe continuar sem login tem a
+// preferência guardada no navegador e registrada de forma anônima no
+// Firestore (coleção preferencias-acesso), sem nenhum dado pessoal.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider
@@ -53,11 +51,6 @@ document.getElementById("login-google").addEventListener("click", async () => {
   } catch (e) {
     mostrarErro("Não foi possível entrar com o Google: " + e.message);
   }
-});
-
-// Entrar com Meta: ainda não configurado — explica o motivo, sem fingir que funciona.
-document.getElementById("login-meta").addEventListener("click", () => {
-  document.getElementById("nota-meta").hidden = false;
 });
 
 // Continuar sem login: guarda a preferência e registra a escolha (anônima).
