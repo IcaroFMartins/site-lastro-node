@@ -21,7 +21,7 @@
   var largura = 0, altura = 0, dpr = 1;
 
   function redimensionar() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1); // teto 1: o canvas em tela cheia a 2x custava quadros
     largura = window.innerWidth;
     altura = window.innerHeight;
     canvas.width = largura * dpr;
@@ -42,6 +42,8 @@
   var mouse = { x: 80, y: altura - 120, dentro: false };
   var rampa = 0;           // 0 -> 1 em ~1,2s quando o mouse volta (retorno lento)
   var ultimoTempo = performance.now();
+  var ultimoMouse = performance.now(); // último movimento do mouse
+  var rodando = true;                  // o loop pausa quando o mouse fica parado
   var alvoPasseio = null;  // ponto nas margens, para o passeio livre
   var tempo = 0;
 
@@ -55,9 +57,15 @@
   }
 
   document.addEventListener("mousemove", function (e) {
+    ultimoMouse = performance.now();
     if (!mouse.dentro) { mouse.dentro = true; rampa = 0; }
     mouse.x = e.clientX;
     mouse.y = e.clientY;
+    if (!rodando) { // retoma o loop pausado
+      rodando = true;
+      ultimoTempo = performance.now();
+      requestAnimationFrame(quadro);
+    }
   });
   document.addEventListener("mouseleave", function () {
     mouse.dentro = false;
@@ -158,6 +166,13 @@
       var dy = alvoPasseio.y - pontos[0].y;
       if (Math.sqrt(dx * dx + dy * dy) < 24) alvoPasseio = pontoNaMargem();
       andou = moverCabeca(alvoPasseio.x, alvoPasseio.y, 1.6, dt);
+    }
+
+    // Mouse parado dentro da janela e criatura parada: pausa o loop.
+    // O próximo mousemove retoma. O passeio livre (mouse fora) continua.
+    if (mouse.dentro && andou <= 0.05 && agora - ultimoMouse > 2500) {
+      rodando = false;
+      return;
     }
 
     seguirCorpo();

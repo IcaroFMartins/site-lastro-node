@@ -3,7 +3,8 @@
    superfície verde #1d4a3a, cinzas #3a3f3c / #474d4a,
    texto #f2f3ef, borda #565d58, verde-limão #b6f36b.
    Layout simétrico e fluido, formas arredondadas (28px cards / 36px painéis),
-   glassmorphism (fundo translúcido + blur + borda luminosa), sombras só difusas,
+   superfícies opacas no lugar do blur (removido em 07/12/2026 por desempenho),
+   sombras só difusas,
    pouca granulação, verdes saturados e o resto dessaturado.
    O logotipo é o monograma LN verde-limão em SVG (logo-lastro-node.svg),
    vetorizado a partir da foto de perfil do Instagram @lastronode.
@@ -111,8 +112,6 @@ a:hover { color: var(--texto); }
   gap: 1.4rem;
   padding: 0.9rem 1.6rem;
   background: rgba(16, 19, 18, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--borda);
 }
 .logo-marca { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
@@ -138,13 +137,11 @@ a:hover { color: var(--texto); }
 .btn-lima { background: var(--lima); color: var(--tinta-lima); box-shadow: 0 8px 28px rgba(182, 243, 107, 0.25); }
 .btn-lima:hover { transform: translateY(-2px); color: var(--tinta-lima); }
 .btn-vidro {
-  background: rgba(242, 243, 239, 0.10);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: #3a3f3c;
   color: var(--texto);
   border-color: rgba(242, 243, 239, 0.35);
 }
-.btn-vidro:hover { background: rgba(242, 243, 239, 0.18); color: var(--texto); }
+.btn-vidro:hover { background: #474d4a; color: var(--texto); }
 .btn-grande { padding: 1rem 1.8rem; font-size: 1.05rem; }
 
 /* Marquee */
@@ -258,9 +255,7 @@ a:hover { color: var(--texto); }
 
 /* Glassmorphism */
 .glass-card {
-  background: rgba(242, 243, 239, 0.06);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: #333836;
   border: 1px solid rgba(242, 243, 239, 0.14);
   border-radius: 28px;
   padding: 1.6rem;
@@ -268,9 +263,7 @@ a:hover { color: var(--texto); }
   text-align: center;
 }
 .glass-panel {
-  background: rgba(29, 74, 58, 0.55);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #1d4a3a;
   border: 1px solid rgba(182, 243, 107, 0.28);
   border-radius: 36px;
   padding: 3rem 2rem;
@@ -388,6 +381,8 @@ a:hover { color: var(--texto); }
   color: var(--dim-2);
 }
 @media (min-width: 640px) { .quadro-reservado { min-height: 256px; } }
+.secao-compacta { padding: 2rem 1.4rem; }
+.quadro-reservado--compacto { min-height: 64px; }
 
 /* CTA final */
 .cta-final { padding: 4.5rem 1.4rem; max-width: 1100px; margin: 0 auto; }
