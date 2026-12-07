@@ -167,3 +167,21 @@
 
   requestAnimationFrame(quadro);
 })();
+
+// Eventos do Meta Pixel — cliques de conversão na página inicial.
+(function () {
+  function rastrear(seletor, evento, dados) {
+    document.querySelectorAll(seletor).forEach(function (el) {
+      el.addEventListener("click", function () {
+        if (typeof fbq === "function") fbq("track", evento, dados || {});
+      });
+    });
+  }
+  // Clique no WhatsApp = contato; clique no Instagram = interesse no perfil.
+  rastrear('a[href*="wa.me/"]', "Contact");
+  document.querySelectorAll('a[href*="instagram.com/lastronode"]').forEach(function (el) {
+    el.addEventListener("click", function () {
+      if (typeof fbq === "function") fbq("trackCustom", "InstagramClick");
+    });
+  });
+})();

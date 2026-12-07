@@ -45,6 +45,8 @@ $("form-orcamento").addEventListener("submit", async (evento) => {
     $("form-orcamento").reset();
     $("confirmacao").style.display = "block";
     mostrarStatus("Pedido enviado com sucesso.");
+    // Evento de conversão do Meta Pixel: orçamento enviado.
+    if (typeof fbq === "function") fbq("track", "Lead", { content_name: servico });
   } catch (e) {
     mostrarStatus("Erro ao enviar: " + e.message);
   }
