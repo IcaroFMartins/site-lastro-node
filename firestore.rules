@@ -76,6 +76,14 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // --- Preferências de acesso (sugestão de login) ---
+    // Criar: qualquer pessoa, até sem login (registro anônimo da escolha).
+    // Ler, atualizar ou apagar: só os administradores.
+    match /preferencias-acesso/{prefId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
     // --- Mural de testes (estudo) ---
     // Ler: qualquer pessoa. Criar e atualizar: só quem está logado.
     // Apagar: só admin.

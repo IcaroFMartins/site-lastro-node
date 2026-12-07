@@ -30,16 +30,30 @@
     <span class="logo-redondo" role="img" aria-label="Logotipo Lastro Node"></span>
     <span class="logo-texto">LASTRO<span>NODE</span></span>
   </a>
-  <span class="selo"><span class="ponto"></span>projetos sob medida · atendimento online</span>
   <nav class="menu-principal" aria-label="Navegação principal">
     <a href="#servicos">Serviços</a>
     <a href="#processo">Processo</a>
     <a href="#formatos">Formatos</a>
-    <a href="area-cliente.html">Área do cliente</a>
     <a href="orcamento.html">Pedir orçamento</a>
     <a href="#contato">Contato</a>
   </nav>
+  <button class="btn-entrar" id="btn-entrar" type="button">Entrar</button>
 </header>
+
+<!-- Sugestão de login: Google funciona; Meta ainda precisa ser configurado.
+     Quem prefere continuar sem login pode seguir navegando normalmente. -->
+<div class="modal-login" id="modal-login" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-login">
+  <div class="painel-login">
+    <button class="fechar-login" id="fechar-login" type="button" aria-label="Fechar">×</button>
+    <h2 id="titulo-login">Entrar para acompanhar</h2>
+    <p>Entra para acompanhar teus projetos, entregas e relatórios. Se preferir, continua navegando sem login.</p>
+    <button class="btn-login btn-google" id="login-google" type="button">Entrar com Google</button>
+    <button class="btn-login btn-meta" id="login-meta" type="button">Entrar com Meta <span>em breve</span></button>
+    <p class="nota-meta" id="nota-meta" hidden>Para entrar com Meta, a Lastro Node ainda precisa criar o aplicativo no Meta for Developers. Por enquanto, usa o Google ou continua sem login.</p>
+    <button class="btn-login btn-sem-login" id="login-sem-login" type="button">Continuar sem login</button>
+    <p class="erro-login" id="erro-login" hidden></p>
+  </div>
+</div>
 
 <main id="topo">
   <!-- HERO -->
@@ -460,5 +474,7 @@ document.querySelectorAll('.itens').forEach(function (grupo) {
   });
 });
 </script>
+<script src="firebase-config.js"></script>
+<script type="module" src="login.js"></script>
 </body>
 </html>
